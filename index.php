@@ -50,4 +50,6 @@ $newHmac = generateHmac($data, TOKEN);
 
 header('X-CONNECTOR-HMAC-SHA256: ' . $newHmac);
 header('Content-Type: application/json');
-echo $data;
+// False Positive: $data ist ein json_encode()-Ergebnis, wird nur nach gueltiger HMAC-Pruefung
+// ausgegeben und mit Content-Type application/json ausgeliefert (kein HTML-Kontext).
+echo $data; // nosemgrep: php.lang.security.injection.echoed-request.echoed-request
